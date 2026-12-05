@@ -1,0 +1,386 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f7f5ee"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.png"><title>paper / scroll — Human–AI interaction</title>
+<style>
+:root{--bg:#f7f5ee;--paper:#fffdf7;--ink:#24281f;--muted:#73776b;--line:#dedfd3;--accent:#3f5936;--wash:#e6ebd9;--gold:#e9c885;--shadow:0 14px 50px #202c1a0b}*{box-sizing:border-box}html{color-scheme:light;scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:15px;line-height:1.55}button,input,select{font:inherit;color:inherit}button,a{-webkit-tap-highlight-color:transparent}button{cursor:pointer}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #9aaf75;outline-offset:3px}a{color:var(--accent)}header{position:sticky;top:0;z-index:10;background:var(--bg);padding: max(12px,env(safe-area-inset-top)) 18px 12px;border-bottom:1px solid var(--line)}.head,.filters,.shell,.navinner{max-width:620px;margin:auto}.head{display:flex;justify-content:space-between;align-items:center;gap:12px}.wordmark{font-size:23px;font-weight:850;letter-spacing:-1.5px;line-height:1.1}.wordmark em{font-family:Georgia,serif;font-weight:400;color:var(--accent);font-size:25px}.eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:1.7px;font-weight:750;color:var(--muted)}.refresh{border:1px solid var(--line);background:var(--paper);border-radius:99px;padding:9px 13px;font-weight:650;font-size:13px;display:flex;gap:7px;align-items:center;white-space:nowrap}.filters{display:flex;gap:7px;margin-top:12px;overflow:auto;scrollbar-width:none}.filters::-webkit-scrollbar{display:none}.chip{flex-shrink:0;padding:6px 12px;border:1px solid var(--line);background:transparent;border-radius:50px;font-size:12px;font-weight:650}.chip.active{background:var(--ink);color:var(--paper);border-color:var(--ink)}.shell{padding:18px 14px 120px}.feedintro{display:flex;justify-content:space-between;align-items:center;margin:0 4px 13px;gap:10px}.feedintro span{font-size:12px;color:var(--muted)}.feedintro select{background:transparent;border:0;font-size:12px;font-weight:650;max-width:122px}.card{background:var(--paper);border:1px solid var(--line);border-radius:22px;overflow:hidden;margin-bottom:19px;box-shadow:var(--shadow);scroll-margin-top:138px}.cardtop{padding:24px 21px 18px}.meta{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:11px;font-weight:750;letter-spacing:.5px;text-transform:uppercase}.venue{background:var(--wash);color:var(--accent);border-radius:5px;padding:4px 7px}.topic{color:var(--muted)}.num{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--muted)}h1,h2,p{margin:0}h1{font:normal clamp(24px,5.8vw,35px)/1.13 Georgia,"Times New Roman",serif;letter-spacing:-.65px;margin:14px 0 11px;overflow-wrap:anywhere}.authors{color:var(--muted);font-size:12px;line-height:1.6}.summary{font-size:16px;font-weight:550;margin-top:18px;line-height:1.55}.section{padding:15px 21px;border-top:1px solid var(--line);display:grid;grid-template-columns:28px 1fr;gap:10px}.section .icon{font-family:Georgia,serif;font-size:18px;color:var(--accent);line-height:1.4}.section h2{font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);font-weight:800;margin-bottom:4px}.section p{font-size:14px;line-height:1.6}.section.findings{background:var(--wash);border-top:1px solid #dce3cd}.section.findings h2{color:var(--accent)}.section.future{background:#f8f1e3}.section.future h2{color:#87602d}.section.future .icon{color:#87602d}.detailnote{font-size:11px!important;color:var(--muted);margin-top:6px}.actions{padding:16px 20px 10px;display:flex;gap:8px;flex-wrap:wrap}.primary,.secondary{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 12px;border-radius:11px;font-size:13px;font-weight:650;text-decoration:none;border:1px solid var(--line);background:transparent}.primary{background:var(--accent);color:white;border-color:var(--accent);flex:1}.secondary.saved{background:var(--wash);color:var(--accent)}.provenance{padding:0 21px 18px;color:var(--muted);font-size:11px}.provenance a{color:inherit}.bottom{position:fixed;z-index:20;bottom:0;left:0;right:0;background:var(--paper);border-top:1px solid var(--line);padding:8px 14px max(8px,env(safe-area-inset-bottom));box-shadow:0 -6px 30px #3331}.navinner{display:flex;justify-content:space-around;gap:8px}.nav{display:flex;flex:1;flex-direction:column;align-items:center;gap:2px;border:0;background:none;color:var(--muted);font-size:10px;font-weight:700;padding:5px 8px;border-radius:12px}.nav svg,.refresh svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}.refresh svg{width:17px;height:17px}.nav.active{color:var(--accent);background:var(--wash)}.empty,.end{padding:32px 19px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:18px}.empty h2,.end h2{color:var(--ink);font:normal 24px Georgia,serif;margin-bottom:8px}.end button,.empty button{margin-top:12px}.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);max-width:90%;z-index:30;background:var(--ink);color:white;padding:10px 16px;border-radius:30px;font-size:13px;box-shadow:var(--shadow)}.toast[hidden]{display:none}.about{padding:22px;background:var(--paper);border:1px solid var(--line);border-radius:18px}.about h2{font:normal 26px Georgia,serif;margin-bottom:12px}.about p{margin:10px 0}.about button{margin:6px 5px 0 0}.search{display:block;width:100%;padding:12px 15px;border:1px solid var(--line);border-radius:12px;background:var(--paper);margin-bottom:13px}.statrow{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}.stat{background:var(--paper);border:1px solid var(--line);padding:16px;border-radius:13px}.stat b{display:block;font:normal 30px Georgia,serif;color:var(--accent)}.stat small{color:var(--muted)}@media(min-width:720px){.shell{padding-top:26px}.cardtop{padding:30px 30px 23px}.section{padding:17px 30px}.actions{padding:18px 30px 10px}.provenance{padding:0 30px 22px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<header><div class="head"><div><div class="wordmark">paper<em> / scroll</em></div><div class="eyebrow">Human–AI interaction · 2024–26</div></div><button id="refresh" class="refresh" aria-label="Refresh feed with unread papers"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7"/></svg>New feed</button></div><div id="filters" class="filters" aria-label="Filter papers by topic"></div></header>
+<main class="shell"><div class="feedintro"><span id="status" aria-live="polite">Loading papers…</span><select id="year" aria-label="Publication year"><option value="all">All years</option><option>2026</option><option>2025</option><option>2024</option></select></div><div id="content"></div><div id="sentinel" aria-hidden="true"></div></main>
+<nav class="bottom" aria-label="App navigation"><div class="navinner"><button class="nav active" data-view="feed"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Discover</button><button class="nav" data-view="saved"><svg viewBox="0 0 24 24"><path d="M6 4h12v17l-6-4-6 4z"/></svg>Saved <span id="savedCount"></span></button><button class="nav" data-view="search"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>Search</button><button class="nav" data-view="about"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/></svg>About</button></div></nav><div id="toast" class="toast" role="status" hidden></div>
+<script id="seed" type="application/json">[
+  {
+    "id": "10.1145/3706598.3713778",
+    "url": "https://doi.org/10.1145/3706598.3713778",
+    "title": "The Impact of Generative AI on Critical Thinking: Self-Reported Reductions in Cognitive Effort and Confidence Effects From a Survey of Knowledge Workers",
+    "authors": [
+      "Hao-Ping (Hank) Lee",
+      "Advait Sarkar",
+      "Lev Tankelevitch",
+      "Ian Drosos",
+      "Sean Rintel",
+      "Richard Banks",
+      "Nicholas Wilson"
+    ],
+    "year": 2025,
+    "venue": "CHI",
+    "topic": "Cognition",
+    "summary": "GenAI changes where knowledge workers direct their intellectual effort, not just how much thinking they report doing.",
+    "aim": "Understand when workers think critically with GenAI and how it changes the effort involved.",
+    "obstacle": "Workplace AI adoption has outpaced evidence about everyday critical-thinking practices.",
+    "methods": "Survey of 319 knowledge workers, collecting 936 real task examples; quantitative and qualitative analyses.",
+    "findings": "Greater confidence in AI correlated with less critical thinking; confidence in oneself showed the opposite relationship. Workers described shifting toward checking, integrating and overseeing AI outputs. These are self-reported associations, not causal effects.",
+    "future": "Test longitudinal interventions that preserve independent reasoning and distinguish productive delegation from skill erosion.",
+    "source": "https://www.microsoft.com/en-us/research/publication/the-impact-of-generative-ai-on-critical-thinking-self-reported-reductions-in-cognitive-effort-and-confidence-effects-from-a-survey-of-knowledge-workers/",
+    "basis": "Source-checked research brief",
+    "future_type": "Suggested research direction"
+  },
+  {
+    "id": "10.1145/3613904.3642621",
+    "url": "https://doi.org/10.1145/3613904.3642621",
+    "title": "Explanations, Fairness, and Appropriate Reliance in Human-AI Decision-Making",
+    "authors": [
+      "Jakob Schoeffer",
+      "Maria De-Arteaga",
+      "Niklas Kühl"
+    ],
+    "year": 2024,
+    "venue": "CHI",
+    "topic": "Trust & reliance",
+    "summary": "Explanations can make AI-assisted decisions fairer or less fair, depending on the information they foreground.",
+    "aim": "Examine how explanations affect reliance, perceived fairness and distributive fairness.",
+    "obstacle": "An explanation that seems reasonable may induce acceptance of biased AI recommendations.",
+    "methods": "Study of feature-based explanations in occupation prediction from short biographies, examining fairness perceptions and adherence.",
+    "findings": "Highlighting irrelevant gender-associated cues encouraged corrections of stereotyped recommendations; apparently relevant explanations could reinforce stereotyped errors.",
+    "future": "Test whether context-sensitive explanations and explicit uncertainty help users recognize biased recommendations in other domains.",
+    "source": "https://research.rug.nl/en/publications/explanations-fairness-and-appropriate-reliance-in-human-ai-decisi/",
+    "basis": "Source-checked research brief",
+    "future_type": "Suggested research direction"
+  },
+  {
+    "id": "10.1145/3613904.3642400",
+    "url": "https://doi.org/10.1145/3613904.3642400",
+    "title": "Luminate: Structured Generation and Exploration of Design Space with Large Language Models for Human-AI Co-Creation",
+    "authors": [
+      "Sangho Suh",
+      "Meng Chen",
+      "Bryan Min",
+      "Toby Jia-Jun Li",
+      "Haijun Xia"
+    ],
+    "year": 2024,
+    "venue": "CHI",
+    "topic": "Creativity & agency",
+    "summary": "Luminate turns a chat-style single response into a structured space of creative possibilities.",
+    "aim": "Help people explore, compare and combine diverse AI-generated ideas instead of quickly settling on one.",
+    "obstacle": "Iterative prompting can anchor users to a narrow range of ideas and hide alternative possibilities.",
+    "methods": "Designed a framework that generates outputs along task-relevant dimensions; implemented Luminate and studied it with 14 professional writers.",
+    "findings": "The evaluation demonstrated feasibility and perceived usefulness for creative exploration, including divergent thinking.",
+    "future": "Compare structured exploration with chat in longitudinal creative projects and investigate whether AI-selected dimensions constrain originality.",
+    "source": "https://luminate-research.github.io/",
+    "basis": "Source-checked research brief",
+    "future_type": "Suggested research direction"
+  },
+  {
+    "id": "10.1145/3613904.3642461",
+    "url": "https://doi.org/10.1145/3613904.3642461",
+    "title": "Generative AI in Creative Practice: ML-Artist Folk Theories of T2I Use, Harm, and Harm-Reduction",
+    "authors": [
+      "Renee Shelby",
+      "Shalaleh Rismani",
+      "Negar Rostamzadeh"
+    ],
+    "year": 2024,
+    "venue": "CHI",
+    "topic": "Responsible AI",
+    "summary": "Artists’ own explanations of text-to-image systems reveal situated understandings of both creative possibilities and harm.",
+    "aim": "Understand how artists experience text-to-image models and imagine reducing their harms.",
+    "obstacle": "Responsible AI approaches may overlook the knowledge and concerns of people using creative ML systems in practice.",
+    "methods": "Workshop with 15 artists from 10 countries who use text-to-image models; analysis through the lens of folk theories.",
+    "findings": "Artists articulated harm-reduction approaches centered on transparency and distributed governance, connecting their creative practices to wider sociotechnical concerns.",
+    "future": "Co-design governance and transparency mechanisms with artist communities and examine how competing understandings of harm are negotiated.",
+    "source": "https://research.google/pubs/generative-ai-in-creative-practice-ml-artist-folk-theories-of-t2i-use-harm-and-harm-reduction/",
+    "basis": "Source-checked research brief",
+    "future_type": "Suggested research direction"
+  },
+  {
+    "id": "10.1145/3613905.3650929",
+    "url": "https://doi.org/10.1145/3613905.3650929",
+    "title": "A User-centered Framework for Human-AI Co-creativity",
+    "authors": [
+      "Caterina Moruzzi",
+      "Solange Margarido"
+    ],
+    "year": 2024,
+    "venue": "CHI EA",
+    "topic": "Creativity & agency",
+    "summary": "A conceptual framework for configuring human and AI control in shared creative activity.",
+    "aim": "Characterize dimensions through which agency can be adjusted in co-creation.",
+    "obstacle": "The appropriate balance of automation and control differs between users and creative situations.",
+    "methods": "Proposes a conceptual framework and a mobile customization tool as a way to operationalize its dimensions.",
+    "findings": "The contribution is a framework and implementation proposal, rather than evidence of improved outcomes from a controlled evaluation.",
+    "future": "Empirically examine how creative preferences change across tasks and whether configurable agency helps people retain authorship.",
+    "source": "https://www.research.ed.ac.uk/en/publications/a-user-centered-framework-for-human-ai-co-creativity/",
+    "basis": "Source-checked research brief",
+    "future_type": "Suggested research direction"
+  },
+  {
+    "id": "10.1145/3706598.3714100",
+    "url": "https://doi.org/10.1145/3706598.3714100",
+    "title": "Knowledge Workers' Perspectives on AI Training for Responsible AI Use",
+    "authors": [
+      "Angie Zhang",
+      "Min Kyung Lee"
+    ],
+    "year": 2025,
+    "venue": "CHI",
+    "topic": "Responsible AI",
+    "summary": "Workers need AI education that addresses power, risks and organizational context, not just technical proficiency.",
+    "aim": "Identify what training knowledge workers need for effective and responsible workplace AI use.",
+    "obstacle": "Generic instruction may miss worker rights, situated risks, bias and misconceptions about AI.",
+    "methods": "Workshop with 39 workers from 26 countries, followed by 17 interviews.",
+    "findings": "Nine training topics emerged, including foundational understanding, treating AI as a tool rather than a complete solution, equity considerations and empowering workers. Organizational and regional context shaped training needs.",
+    "future": "Compare participatory, policy-based and reflective training approaches to see which lead to sustained responsible decisions in everyday work.",
+    "source": "https://arxiv.org/abs/2503.06002",
+    "basis": "Source-checked research brief",
+    "future_type": "Suggested research direction"
+  },
+  {
+    "id": "10.1145/3706598.3713205",
+    "url": "https://doi.org/10.1145/3706598.3713205",
+    "title": "Investigating How Computer Science Researchers Design Their Co-Writing Experiences With AI",
+    "authors": [
+      "Alberto Monge Roffarello",
+      "Tommaso Calò",
+      "Luca Scibetta",
+      "Luigi De Russis"
+    ],
+    "year": 2025,
+    "venue": "CHI",
+    "topic": "Creativity & agency",
+    "summary": "Researchers actively reshape their writing workflows and their AI tools as they encounter tensions during scientific writing.",
+    "aim": "Understand how researchers adapt intelligent writing assistants in real work.",
+    "obstacle": "Existing writing tools do not always fit situated writing needs; everyday strategies remain underexplored.",
+    "methods": "Observations and retrospective interviews with 19 computer science researchers; analysis using design-in-use.",
+    "findings": "Five styles of adapting tools were identified: teaching, resisting, repurposing, orchestrating and complying. Participants encountered workflow disruption and overreliance.",
+    "future": "Explore whether support for these styles helps researchers preserve voice, judgment and ownership across disciplines.",
+    "source": "https://tommasocalo.github.io/papers/llmwriting",
+    "basis": "Source-checked research brief",
+    "future_type": "Suggested research direction"
+  },
+  {
+    "id": "10.1145/3772318.3791185",
+    "url": "https://doi.org/10.1145/3772318.3791185",
+    "title": "Partnering with Generative AI: Experimental Evaluation of Model-Led and Human-Led Interaction in Human-AI Co-Creation",
+    "authors": [
+      "Sebastian Maier",
+      "Manuel Schneider",
+      "Stefan Feuerriegel"
+    ],
+    "year": 2026,
+    "venue": "CHI",
+    "topic": "Creativity & agency",
+    "summary": "AI interaction design influences creative output quality, diversity and the user’s sense of ownership.",
+    "aim": "Compare reflective human-led collaboration against AI-led idea refinement.",
+    "obstacle": "Higher-quality AI-generated ideas may come at the cost of diversity and perceived ownership.",
+    "methods": "Randomized experiment (486 participants) comparing five conditions, plus a preregistered product-ideation validation experiment (640 participants).",
+    "findings": "AI-led rewriting improved idea quality but reduced diversity and ownership. Reflective human-led collaboration could improve quality while retaining diversity and ownership.",
+    "future": "Investigate when reflective questioning is most effective and how benefits vary by expertise, motivation and repeated use.",
+    "source": "https://mcml.ai/publications/msf26/",
+    "basis": "Source-checked research brief",
+    "future_type": "Suggested research direction"
+  },
+  {
+    "id": "10.1145/3772318.3791673",
+    "url": "https://doi.org/10.1145/3772318.3791673",
+    "title": "Cocoa: Co-Planning and Co-Execution with AI Agents",
+    "authors": [
+      "K. J. Kevin Feng",
+      "Kevin Pu",
+      "Matt Latzke",
+      "Tal August",
+      "Pao Siangliulue",
+      "Jonathan Bragg",
+      "Daniel S. Weld",
+      "Amy X. Zhang",
+      "Joseph Chee Chang"
+    ],
+    "year": 2026,
+    "venue": "CHI",
+    "topic": "Agents & interaction",
+    "summary": "A shared, editable plan lets researchers steer an agent while delegating pieces of a complex research task.",
+    "aim": "Enable flexible collaboration with agents on multistep knowledge work.",
+    "obstacle": "Chat interfaces make it difficult to revise plans, assign roles and intervene during complex execution.",
+    "methods": "Formative study with 9 researchers; built a document-based interactive planning system; evaluated with 16 researchers and a week-long deployment with 7.",
+    "findings": "Compared with chat, Cocoa increased steerability without compromising ease of use; deployment showed how researchers used shared plans in real work.",
+    "future": "Examine how editable plans affect accountability, independent reasoning and control when agents act over longer periods.",
+    "source": "https://experts.illinois.edu/en/publications/cocoa-co-planning-and-co-execution-with-ai-agents/",
+    "basis": "Source-checked research brief",
+    "future_type": "Suggested research direction"
+  },
+  {
+    "id": "10.1145/3772318.3790332",
+    "url": "https://doi.org/10.1145/3772318.3790332",
+    "title": "Behavioral Indicators of Overreliance During Interaction with Conversational Language Models",
+    "authors": [
+      "Chang Liu",
+      "Qinyi Zhou",
+      "Xinjie Shen",
+      "Xingyu Bruce Liu",
+      "Tongshuang Wu",
+      "Xiang 'Anthony' Chen"
+    ],
+    "year": 2026,
+    "venue": "CHI",
+    "topic": "Trust & reliance",
+    "summary": "Interaction traces may help detect overreliance before the final outcome makes it obvious.",
+    "aim": "Identify behavioral patterns associated with accepting incorrect LLM output.",
+    "obstacle": "Outcome-based measures miss the dynamic processes through which people accept or reject misinformation.",
+    "methods": "Collected interaction logs from 77 people doing three tasks with deliberately introduced misinformation; analyzed behavioral sequences against error detection and correction.",
+    "findings": "The analysis identified behavioral indicators involving information checking, copying, editing and interaction timing; the work provides a dataset for studying overreliance.",
+    "future": "Validate adaptive interventions that use interaction signals without conflating efficient work with uncritical reliance.",
+    "source": "https://arxiv.org/abs/2602.11567",
+    "basis": "Source-checked research brief",
+    "future_type": "Suggested research direction"
+  },
+  {
+    "id": "10.1145/3772363.3798463",
+    "url": "https://doi.org/10.1145/3772363.3798463",
+    "title": "Effects of Generative AI Errors on User Reliance Across Task Difficulty",
+    "authors": [
+      "Jacy Reese Anthis",
+      "Hannah Cha",
+      "Solon Barocas",
+      "Alexandra Chouldechova",
+      "Jake M Hofman"
+    ],
+    "year": 2026,
+    "venue": "CHI EA",
+    "topic": "Trust & reliance",
+    "summary": "A controlled diagram-generation task examines whether surprising AI errors on easy tasks reduce reliance more than errors on difficult tasks.",
+    "aim": "Measure the effect of error frequency and task difficulty on AI use.",
+    "obstacle": "AI capability can be uneven: systems sometimes fail at easy tasks yet succeed at difficult ones.",
+    "methods": "Preregistered 3×2 experiment with 577 participants, varying error frequency (10%, 30%, 50%) and task difficulty.",
+    "findings": "More errors reduced AI use. Easy-task errors did not significantly reduce use more than difficult-task errors in this setting.",
+    "future": "Vary whether people can learn the pattern of AI errors alongside difficulty, as the authors suggest.",
+    "source": "https://hcirxiv.org/2026.chi-ea.241/",
+    "basis": "Source-checked research brief",
+    "future_type": "Author-suggested direction (abstract)"
+  },
+  {
+    "id": "10.1145/3772363.3798382",
+    "url": "https://doi.org/10.1145/3772363.3798382",
+    "title": "\"Oops! ChatGPT is Temporarily Unavailable!\": A Diary Study on Knowledge Workers’ Experiences of LLM Withdrawal",
+    "authors": [
+      "Eunseo Oh",
+      "Suyoun Lee",
+      "Jae Young Choi",
+      "Soobin Park",
+      "Youn-kyung Lim"
+    ],
+    "year": 2026,
+    "venue": "CHI EA",
+    "topic": "Cognition",
+    "summary": "Removing access to LLMs temporarily reveals how deeply they are embedded in knowledge work.",
+    "aim": "Explore dependency on AI by examining how workers adapt when it becomes unavailable.",
+    "obstacle": "Routine AI use may obscure lost skills, professional values and dependencies.",
+    "methods": "Four-day diary study with 10 frequent LLM users during temporary withdrawal.",
+    "findings": "Withdrawal exposed task execution gaps; independent work also helped some participants recover aspects of professional value and made the normalization of AI use visible.",
+    "future": "Explore longer withdrawal periods and interventions that build resilient, flexible work practices without demanding blanket abstinence.",
+    "source": "https://hcirxiv.org/2026.chi-ea.178/",
+    "basis": "Source-checked research brief",
+    "future_type": "Suggested research direction"
+  },
+  {
+    "id": "10.1145/3637318",
+    "url": "https://doi.org/10.1145/3637318",
+    "title": "Designing for Appropriate Reliance: The Roles of AI Uncertainty Presentation, Initial User Decision, and User Demographics in AI-Assisted Decision-Making",
+    "authors": [
+      "Shiye Cao",
+      "Anqi Liu",
+      "Chien-Ming Huang"
+    ],
+    "year": 2024,
+    "venue": "CSCW",
+    "topic": "Trust & reliance",
+    "summary": "Showing calibrated model uncertainty is not sufficient on its own to support appropriate reliance.",
+    "aim": "Investigate how uncertainty presentation, initial decisions and individual differences shape AI reliance.",
+    "obstacle": "People may not use even well-calibrated uncertainty information appropriately.",
+    "methods": "Empirical investigation of uncertainty presentation and initial decision-making in AI-assisted tasks, including user demographic factors.",
+    "findings": "Calibrated uncertainty alone was inadequate; the authors identify initial decisions and user characteristics as useful considerations for tailored assistance.",
+    "future": "Evaluate personalized reliance aids across different tasks and user populations.",
+    "source": "https://arxiv.org/abs/2401.05612",
+    "basis": "Source-checked research brief",
+    "future_type": "Suggested research direction"
+  },
+  {
+    "id": "10.1145/3708359.3712133",
+    "url": "https://doi.org/10.1145/3708359.3712133",
+    "title": "Is Conversational XAI All You Need?: Human-AI Decision Making With a Conversational XAI Assistant",
+    "authors": [
+      "Gaole He",
+      "Nilay Aishwarya",
+      "Ujwal Gadiraju"
+    ],
+    "year": 2025,
+    "venue": "IUI",
+    "topic": "Explainability",
+    "summary": "Conversational explanations can improve perceived understanding while increasing the risk of overreliance.",
+    "aim": "Test how conversational XAI affects understanding, trust and reliance.",
+    "obstacle": "More accessible explanations may make AI feel more understandable without improving the accuracy of reliance.",
+    "methods": "Compared a conversational XAI interface with a dashboard and investigated enhanced LLM-based conversations.",
+    "findings": "Conversation improved understanding and trust compared with a dashboard, but both interfaces showed overreliance; LLM-enhanced conversation amplified it.",
+    "future": "Develop conversational explanations that test users’ actual understanding and encourage critical verification.",
+    "source": "https://research.tudelft.nl/en/publications/is-conversational-xai-all-you-need-human-ai-decision-making-with-/",
+    "basis": "Source-checked research brief",
+    "future_type": "Suggested research direction"
+  },
+  {
+    "id": "10.1145/3742413.3789136",
+    "url": "https://doi.org/10.1145/3742413.3789136",
+    "title": "Adjust for Trust: Mitigating Trust-Induced Inappropriate Reliance on AI Assistance",
+    "authors": [
+      "Tejas Srinivasan",
+      "Jesse Thomason"
+    ],
+    "year": 2026,
+    "venue": "IUI",
+    "topic": "Trust & reliance",
+    "summary": "Explanations adapted to trust levels can counter both underreliance and overreliance.",
+    "aim": "Mitigate inappropriate reliance stemming from unusually high or low initial trust.",
+    "obstacle": "Extreme trust levels can bias users’ evaluation of AI advice.",
+    "methods": "Studied laypeople answering science questions and doctors making diagnoses; provided supportive explanations at low trust and counter-explanations at high trust.",
+    "findings": "The authors report reductions in inappropriate reliance of up to 38% and improvements in decision accuracy of up to 20% across their experiments.",
+    "future": "Test trust-sensitive explanations in longitudinal workflows and examine when adaptive persuasion might undermine autonomy.",
+    "source": "https://arxiv.org/abs/2502.13321",
+    "basis": "Source-checked research brief",
+    "future_type": "Suggested research direction"
+  }
+]
+</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), seed=JSON.parse($('seed').textContent);
+const get=(key,def)=>{try{return JSON.parse(localStorage.getItem('paperscroll:'+key))??def}catch{return def}}, put=(key,v)=>{try{localStorage.setItem('paperscroll:'+key,JSON.stringify(v))}catch{}};
+let catalog=seed, saved=new Set(get('saved',[])), read=new Set(get('read',[])), delivered=new Set(get('delivered',[])), view='feed',topic='All',year='all',query='',queue=[],cursor=0,session=new Set(),token=0,toastTimer;
+const topics=['All','Trust & reliance','Creativity & agency','Cognition','Responsible AI','Agents & interaction','Explainability','AI literacy','Other'];
+const svg={save:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 4h12v17l-6-4-6 4z"/></svg>'};
+function node(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n}
+function safeUrl(url){try{const u=new URL(url);if(u.protocol==='https:'||u.protocol==='http:')return u.href}catch{}return null}
+function link(label,url,cls){const a=node('a',cls,label),safe=safeUrl(url);if(safe){a.href=safe;a.target='_blank';a.rel='noopener noreferrer'}return a}
+function toast(text){$('toast').textContent=text;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,2400)}
+function shuffle(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function matches(p){return (topic==='All'||p.topic===topic)&&(year==='all'||String(p.year)===year)}
+function filtered(){return catalog.filter(matches)}
+function status(){const n=filtered().length,u=filtered().filter(p=>!delivered.has(p.id)).length;$('status').textContent=view==='feed'?`${n} papers · ${u} not yet shown`:view==='saved'?`${saved.size} saved on this device`:view==='search'?'Search the paper library':`${catalog.length} papers in library`;$('savedCount').textContent=saved.size?String(saved.size):''}
+function renderFilters(){const f=$('filters');f.replaceChildren();for(const t of topics.filter(t=>t==='All'||catalog.some(p=>p.topic===t))){const b=node('button','chip'+(t===topic?' active':''),t);b.setAttribute('aria-pressed',String(t===topic));b.onclick=()=>{topic=t;renderFilters();render(false)};f.append(b)}}
+function toggleSave(p,b){if(saved.has(p.id)){saved.delete(p.id);toast('Removed from saved')}else{saved.add(p.id);toast('Saved for later')}put('saved',[...saved]);if(view==='saved'){render(false);return}b.classList.toggle('saved',saved.has(p.id));b.textContent=saved.has(p.id)?'✓ Saved':'＋ Save';b.setAttribute('aria-pressed',String(saved.has(p.id)));status()}
+function markRead(p,b){if(read.has(p.id))read.delete(p.id);else read.add(p.id);put('read',[...read]);b.textContent=read.has(p.id)?'✓ Read':'Mark read';b.setAttribute('aria-pressed',String(read.has(p.id)));toast(read.has(p.id)?'Marked as read':'Marked as unread')}
+function card(p,i){const c=node('article','card');c.dataset.id=p.id;const top=node('div','cardtop'),meta=node('div','meta');meta.append(node('span','venue',`${p.venue} · ${p.year}`),node('span','topic',p.topic),node('span','num',String(i+1).padStart(2,'0')));top.append(meta,node('h1','',p.title),node('p','authors',p.authors.join(' · ')),node('p','summary',p.summary||'Summary unavailable.'));c.append(top);
+ const fields=[['◎','Research aim','aim',''],['◇','The obstacle','obstacle',''],['↳','Methods','methods',''],['✳','Key findings / contribution','findings','findings'],['↗','Future research','future','future']];for(const [symbol,label,key,cls] of fields){const section=node('section','section '+cls),inner=node('div');section.append(node('span','icon',symbol),inner);inner.append(node('h2','',label),node('p','',p[key]||'Not stated in the available source.'));if(key==='future')inner.append(node('p','detailnote',p.future_type||'Not stated in source'));c.append(section)}
+ const actions=node('div','actions'),save=node('button','secondary'+(saved.has(p.id)?' saved':''),saved.has(p.id)?'✓ Saved':'＋ Save'),rb=node('button','secondary',read.has(p.id)?'✓ Read':'Mark read');save.setAttribute('aria-pressed',String(saved.has(p.id)));rb.setAttribute('aria-pressed',String(read.has(p.id)));save.onclick=()=>toggleSave(p,save);rb.onclick=()=>markRead(p,rb);actions.append(link('Read paper ↗',p.url,'primary'),save,rb);c.append(actions);const note=node('div','provenance');note.append(document.createTextNode((p.basis||'Abstract-based AI brief')+' · '),link('Summary source',p.source||p.url,''));c.append(note);return c}
+function empty(title,message,buttonText,fn){const el=node('div','empty');el.append(node('h2','',title),node('p','',message));if(buttonText){const b=node('button','secondary',buttonText);b.onclick=fn;el.append(b)}return el}
+function addBatch(){if(view!=='feed')return;const out=$('content');out.querySelector('.end')?.remove();let end=Math.min(cursor+4,queue.length);while(cursor<end){const p=queue[cursor];out.append(card(p,cursor));session.add(p.id);delivered.add(p.id);cursor++}put('delivered',[...delivered]);status();if(cursor>=queue.length){const el=node('div','end');el.append(node('h2','',queue.length?'You’re all caught up.':'No unseen papers here.'),node('p','', 'Try a different topic or year, or start a new discovery cycle.'));const b=node('button','secondary','Start new cycle');b.onclick=()=>{for(const p of filtered())delivered.delete(p.id);put('delivered',[...delivered]);render(true)};el.append(b);out.append(el)}}
+function render(resetScroll=true){token++;const out=$('content');out.replaceChildren();$('sentinel').hidden=view!=='feed';$('filters').hidden=view==='about';$('year').hidden=view==='about';document.querySelectorAll('.nav').forEach(b=>{b.classList.toggle('active',b.dataset.view===view);b.setAttribute('aria-current',b.dataset.view===view?'page':'false')});status();if(view==='feed'){session=new Set();queue=shuffle(filtered().filter(p=>!delivered.has(p.id)));cursor=0;addBatch()}else if(view==='saved'){const a=filtered().filter(p=>saved.has(p.id));a.forEach((p,i)=>out.append(card(p,i)));if(!a.length)out.append(empty('Nothing saved here','Save papers in Discover, or change your filters.','Discover papers',()=>switchView('feed')))}else if(view==='search'){const input=node('input','search');input.type='search';input.placeholder='Title, author, method, keyword…';input.value=query;input.setAttribute('aria-label','Search papers');const results=node('div');function search(){query=input.value;results.replaceChildren();const q=query.trim().toLowerCase();const found=filtered().filter(p=>[p.title,p.authors.join(' '),p.topic,p.summary,p.methods,p.findings].join(' ').toLowerCase().includes(q));found.forEach((p,i)=>results.append(card(p,i)));if(!found.length)results.append(empty('No matches','Try another term or change your filters.'));$('status').textContent=`${found.length} search results`}input.oninput=search;out.append(input,results);search()}else{const s=node('div','statrow');for(const [n,l] of [[read.size,'Marked read'],[saved.size,'Saved']]){const x=node('div','stat');x.append(node('b','',String(n)),node('small','',l));s.append(x)}const a=node('div','about');a.append(node('h2','','A little research every day.'),node('p','','Paper / scroll is a mobile reading feed for human–AI interaction research published in 2024–2026.'),node('p','','The feed shuffles unseen papers and loads more as you scroll. New feed replaces the current selection; when all matching papers have been shown, you can start another cycle.'),node('p','','Briefs are source-linked. Automatically generated briefs use available abstracts, not necessarily full text. Research ideas are explicitly labeled as suggestions unless the source states them.'),node('p','','Saved papers, read markers and discovery history stay in this browser. No account or tracking is required. A deployed GitHub Actions workflow can add more papers to the library.'));const b=node('button','secondary','Reset discovery history');b.onclick=()=>{delivered.clear();put('delivered',[]);toast('Discovery history cleared');status()};const exp=node('button','secondary','Export saved papers');exp.onclick=()=>{const data=catalog.filter(p=>saved.has(p.id));const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='saved-papers.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};a.append(b,exp);out.append(s,a)}if(resetScroll)window.scrollTo({top:0,behavior:'instant'})}
+function switchView(v){view=v;render()}
+$('year').onchange=e=>{year=e.target.value;render()};$('refresh').onclick=()=>{view='feed';render();toast('Fresh selection')};document.querySelectorAll('.nav').forEach(b=>b.onclick=()=>switchView(b.dataset.view));
+let observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)&&view==='feed'&&cursor<queue.length)addBatch()},{rootMargin:'220px'});observer.observe($('sentinel'));
+async function load(){try{const response=await fetch('./papers.json',{cache:'no-cache'});if(!response.ok)throw Error('catalog');const remote=await response.json();if(Array.isArray(remote)){const m=new Map(seed.map(p=>[p.id,p]));for(const p of remote){if(p.id&&p.title&&Array.isArray(p.authors)&&p.year>=2024&&p.year<=2026)m.set(p.id,p)}catalog=[...m.values()]}}catch{}renderFilters();render();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{})}load();
+</script></body></html>
